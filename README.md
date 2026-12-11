@@ -192,7 +192,7 @@ Unresolved references in: APP_URL ('APP_DOMAIN')
 ## Creating secret variables in some CIs
 
 - [travis docs](https://docs.travis-ci.com/user/environment-variables/#Defining-encrypted-variables-in-.travis.yml)
-- [gitlab-ci docs](https://docs.gitlab.com/ce/ci/variables/README.html#secret-variables)
+- [gitlab-ci docs](https://docs.gitlab.com/ci/variables/)
 - [github actions](https://help.github.com/en/articles/virtual-environments-for-github-actions#creating-and-using-secrets-encrypted-variables)
 
 
