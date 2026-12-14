@@ -27,7 +27,7 @@ def _parse(source: str) -> Store:
 
     with Path(source).open(encoding='utf-8') as env_file:
         for line in env_file:
-            line = line.strip()  # ruff: ignore[redefined-loop-name]
+            line = line.strip()  # ruff: ignore[redefined-for-or-with-target]
 
             if not line or line.startswith('#') or '=' not in line:
                 # Ignore comments and lines without assignment.
@@ -87,7 +87,7 @@ def _assert_envs_exist(strict_keys: set[str]) -> None:
         )
 
 
-def _source(source: str, strict_source: bool) -> Store:  # ruff: ignore[boolean-type-hint-positional-argument]
+def _source(source: str, strict_source: bool) -> Store:  # ruff: ignore[boolean-annotated-positional-parameter]
     """Applies vars and assertions from source template ``.env`` file."""
     sourced: dict[str, str] = {}
     sourced.update(_parse(source))
@@ -141,7 +141,7 @@ def dump(  # noqa: C901, WPS211
     prefixes: list[str] | None = None,
     strict_keys: set[str] | None = None,
     source: str = EMPTY_STRING,
-    strict_source: bool = False,  # ruff: ignore[boolean-type-hint-positional-argument, boolean-default-value-positional-argument]
+    strict_source: bool = False,  # ruff: ignore[boolean-annotated-positional-parameter, boolean-positional-parameter-default]
     *,
     interpolate: bool = False,
     strict_interpolate: bool = False,
