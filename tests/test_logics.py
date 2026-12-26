@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 from syrupy.assertion import SnapshotAssertion
 
@@ -44,6 +46,15 @@ class TestParse:
         assert isinstance(parsed_data, dict)
         assert 'COMMENTED_KEY' not in parsed_data
         assert 'KEY_WITH_NO_ASSIGNMENT' not in parsed_data
+
+    def test_parse_utf8_bom(self, tmp_path: Path) -> None:
+        """Ensures that a leading UTF-8 BOM is not part of the first key."""
+        template = tmp_path / '.env.template'
+        template.write_bytes(b'\xef\xbb\xbfFIRST=1\r\nSECOND=2\r\n')
+
+        parsed_data = dumper._parse(str(template))  # ruff: ignore[private-member-access]
+
+        assert parsed_data == {'FIRST': '1', 'SECOND': '2'}
 
 
 @pytest.mark.usefixtures('monkeypatch', 'env_file')
