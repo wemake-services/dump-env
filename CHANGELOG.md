@@ -3,6 +3,14 @@
 We follow semantic versioning.
 
 
+## Unreleased
+
+### Bugfixes
+
+- Fixes that a UTF-8 BOM at the start of a template file
+  became part of the first variable name
+
+
 ## Version 1.8.0
 
 ### Features
